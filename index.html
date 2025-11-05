@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechParts - Peças de PC de Alta Performance</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <div class="nav__logo">
+                <i class="fas fa-microchip"></i>
+                <span>TechParts</span>
+            </div>
+
+            <!-- Menu Principal Desktop -->
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a href="#home" class="nav__link active-link">Início</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#products" class="nav__link">Produtos</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#about" class="nav__link">Sobre</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#contact" class="nav__link">Contato</a>
+                    </li>
+                </ul>
+
+                <!-- Área de Autenticação Desktop -->
+                <div class="nav__auth-section" id="nav-auth-section">
+                    <!-- Menu Principal de Autenticação -->
+                    <div class="auth-main-menu" id="auth-main-menu">
+                        <button class="auth-option-btn btn btn--primary" data-option="login">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Fazer Login
+                        </button>
+                        <button class="auth-option-btn btn btn--secondary" data-option="register">
+                            <i class="fas fa-user-plus"></i>
+                            Criar Conta
+                        </button>
+                    </div>
+
+                    <!-- Tela de Login -->
+                    <div class="auth-screen" id="login-screen">
+                        <div class="auth-screen-header">
+                            <button class="auth-back-btn" data-back="main">
+                                <i class="fas fa-arrow-left"></i>
+                            </button>
+                            <h3>Fazer Login</h3>
+                        </div>
+                        
+                        <form class="auth-form" id="login-form">
+                            <div class="form-group">
+                                <label for="login-email">E-mail</label>
+                                <input type="email" id="login-email" required placeholder="seu@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Senha</label>
+                                <input type="password" id="login-password" required placeholder="Sua senha">
+                            </div>
+                            
+                            <button type="submit" class="btn btn--primary auth-submit">
+                                <i class="fas fa-sign-in-alt"></i>
+                                Entrar na Minha Conta
+                            </button>
+                            
+                            <div class="auth-links">
+                                <a href="#" class="auth-link" id="forgot-password">
+                                    <i class="fas fa-key"></i>
+                                    Esqueci minha senha
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Tela de Recuperação de Senha -->
+                    <div class="auth-screen" id="forgot-password-screen">
+                        <div class="auth-screen-header">
+                            <button class="auth-back-btn" data-back="login">
+                                <i class="fas fa-arrow-left"></i>
+                            </button>
+                            <h3>Recuperar Senha</h3>
+                        </div>
+                        
+                        <form class="auth-form" id="forgot-password-form">
+                            <div class="form-group">
+                                <label for="recovery-email">E-mail cadastrado</label>
+                                <input type="email" id="recovery-email" required placeholder="Digite seu e-mail">
+                            </div>
+                            
+                            <button type="submit" class="btn btn--primary auth-submit">
+                                <i class="fas fa-paper-plane"></i>
+                                Enviar Link de Recuperação
+                            </button>
+                            
+                            <div class="auth-info">
+                                <p><i class="fas fa-info-circle"></i> Enviaremos um link para redefinir sua senha</p>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Tela de Cadastro -->
+                    <div class="auth-screen" id="register-screen">
+                        <div class="auth-screen-header">
+                            <button class="auth-back-btn" data-back="main">
+                                <i class="fas fa-arrow-left"></i>
+                            </button>
+                            <h3>Criar Nova Conta</h3>
+                        </div>
+                        
+                        <form class="auth-form" id="register-form">
+                            <div class="form-group">
+                                <label for="register-name">Nome Completo</label>
+                                <input type="text" id="register-name" required placeholder="Seu nome completo">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="register-cpf">CPF</label>
+                                <input type="text" id="register-cpf" required placeholder="000.000.000-00" maxlength="14">
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="register-phone">Celular</label>
+                                    <input type="tel" id="register-phone" required placeholder="(11) 99999-9999">
+                                </div>
+                                <div class="form-group">
+                                    <label for="register-birthdate">Data de Nascimento</label>
+                                    <input type="date" id="register-birthdate" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="register-email">E-mail</label>
+                                <input type="email" id="register-email" required placeholder="seu@email.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="register-password">Senha</label>
+                                <input type="password" id="register-password" required placeholder="Mínimo 6 caracteres" minlength="6">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="register-confirm">Confirmar Senha</label>
+                                <input type="password" id="register-confirm" required placeholder="Digite a senha novamente">
+                            </div>
+                            
+                            <div class="form-terms">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" required>
+                                    <span class="checkmark"></span>
+                                    Concordo com os <a href="#">Termos de Uso</a> e <a href="#">Política de Privacidade</a>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn--primary auth-submit">
+                                <i class="fas fa-user-plus"></i>
+                                Concluir Cadastro
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav__actions">
+                <div class="nav__search" id="search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="nav__cart" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart__count">0</span>
+                </div>
+                <div class="nav__toggle" id="nav-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sistema de Pesquisa -->
+    <div class="search-container" id="search-container">
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Pesquisar produtos..." class="search-input">
+            <button class="search-close" id="search-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero__container container">
+            <div class="hero__content">
+                <h1 class="hero__title">Peças de PC com <span class="highlight">Performance Máxima</span></h1>
+                <p class="hero__description">
+                    Monte seu setup dos sonhos com os melhores componentes do mercado. 
+                    Performance incomparável para gamers, criadores e profissionais.
+                </p>
+                <div class="hero__buttons">
+                    <a href="#products" class="btn btn--primary">Explorar Produtos</a>
+                    <a href="#about" class="btn btn--secondary">Nossa História</a>
+                </div>
+                <div class="hero__stats">
+                    <div class="stat">
+                        <i class="fas fa-rocket"></i>
+                        <h3>Performance</h3>
+                        <p>Componentes testados e aprovados para máxima eficiência</p>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Garantia</h3>
+                        <p>12 a 36 meses de garantia em todos os produtos</p>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-shipping-fast"></i>
+                        <h3>Entrega</h3>
+                        <p>Entregamos em todo Brasil com agilidade e segurança</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero__image">
+                <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Setup Gamer Profissional" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products section" id="products">
+        <div class="container">
+            <h2 class="section__title">Nossos Produtos</h2>
+            <p class="section__subtitle">Componentes de alta performance selecionados para você</p>
+
+            <div class="categories">
+                <button class="category__btn active" data-category="all">Todos</button>
+                <button class="category__btn" data-category="processadores">Processadores</button>
+                <button class="category__btn" data-category="placas-video">Placas de Vídeo</button>
+                <button class="category__btn" data-category="memorias">Memórias</button>
+                <button class="category__btn" data-category="armazenamento">Armazenamento</button>
+            </div>
+
+            <div class="products__grid" id="products-grid">
+                <!-- Produtos carregados via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+        <div class="container">
+            <div class="about__content">
+                <div class="about__text">
+                    <h2 class="section__title">Excelência em Cada Componente</h2>
+                    <p class="about__description">
+                        Na TechParts, somos apaixonados por tecnologia e performance. 
+                        Selecionamos cada componente com rigor técnico para oferecer 
+                        o melhor custo-benefício do mercado.
+                    </p>
+                    <div class="about__features">
+                        <div class="feature">
+                            <i class="fas fa-certificate"></i>
+                            <div>
+                                <h3>Qualidade Certificada</h3>
+                                <p>Todos os produtos passam por rigorosos testes de qualidade e performance</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-tools"></i>
+                            <div>
+                                <h3>Suporte Técnico</h3>
+                                <p>Equipe especializada para auxiliar na montagem e configuração do seu setup</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-award"></i>
+                            <div>
+                                <h3>Melhores Marcas</h3>
+                                <p>Trabalhamos apenas com fabricantes reconhecidas mundialmente</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h3>Pronto Entrega</h3>
+                                <p>Amplo estoque para entrega imediata em todo território nacional</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about__image">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Showroom TechParts" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart__sidebar" id="cart-sidebar">
+        <div class="cart__header">
+            <h3>Seu Carrinho</h3>
+            <button class="cart__close" id="cart-close" aria-label="Fechar carrinho">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart__items" id="cart-items">
+            <div class="empty-cart">Seu carrinho está vazio</div>
+        </div>
+        <div class="cart__total">
+            <span>Total:</span>
+            <span id="cart-total">R$ 0,00</span>
+        </div>
+        <button class="btn btn--primary cart__checkout" id="checkout-btn">Finalizar Compra</button>
+    </div>
+    <div class="cart__overlay" id="cart-overlay"></div>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <div class="footer__logo">
+                        <i class="fas fa-microchip"></i>
+                        <span>TechParts</span>
+                    </div>
+                    <p>Seu parceiro de confiança em componentes de alta performance desde 2015.</p>
+                    <div class="footer__social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer__section">
+                    <h3>Produtos</h3>
+                    <ul>
+                        <li><a href="#products">Processadores</a></li>
+                        <li><a href="#products">Placas de Vídeo</a></li>
+                        <li><a href="#products">Memórias RAM</a></li>
+                        <li><a href="#products">SSDs e HDs</a></li>
+                        <li><a href="#products">Placas-mãe</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__section">
+                    <h3>Suporte</h3>
+                    <ul>
+                        <li><a href="#">Central de Ajuda</a></li>
+                        <li><a href="#">Política de Trocas</a></li>
+                        <li><a href="#">Garantia</a></li>
+                        <li><a href="#">Entrega</a></li>
+                        <li><a href="#">Pagamento</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__section">
+                    <h3>Contato</h3>
+                    <div class="footer__contact">
+                        <p><i class="fas fa-map-marker-alt"></i> Av. Paulista, 1000 - São Paulo, SP</p>
+                        <p><i class="fas fa-phone"></i> (11) 4002-8922</p>
+                        <p><i class="fas fa-envelope"></i> contato@techparts.com</p>
+                        <p><i class="fas fa-clock"></i> Seg-Sex: 9h-18h | Sáb: 9h-13h</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p>&copy; 2024 TechParts. Todos os direitos reservados. CNPJ: 12.345.678/0001-90</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Limpar localStorage corrompido
+        if (localStorage.getItem('techparts_cart')) {
+            try {
+                JSON.parse(localStorage.getItem('techparts_cart'));
+            } catch (e) {
+                localStorage.removeItem('techparts_cart');
+            }
+        }
+        
+        // Limpar usuário corrompido
+        if (localStorage.getItem('techparts_current_user')) {
+            try {
+                JSON.parse(localStorage.getItem('techparts_current_user'));
+            } catch (e) {
+                localStorage.removeItem('techparts_current_user');
+            }
+        }
+        
+        // Limpar usuários corrompidos
+        if (localStorage.getItem('techparts_users')) {
+            try {
+                JSON.parse(localStorage.getItem('techparts_users'));
+            } catch (e) {
+                localStorage.removeItem('techparts_users');
+            }
+        }
+    </script>
+    <script src="js/script.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
